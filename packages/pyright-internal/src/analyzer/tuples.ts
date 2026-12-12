@@ -7,7 +7,7 @@
  * Provides special-case logic for type analysis of tuples.
  */
 
-import { DiagnosticAddendum } from '../common/diagnostic';
+import { convertTupleToType, DiagnosticAddendum } from '../common/diagnostic';
 import { DiagnosticRule } from '../common/diagnosticRules';
 import { LocAddendum, LocMessage } from '../localization/localize';
 import { ExpressionNode, ParseNodeType, SliceNode, TupleNode } from '../parser/parseNodes';
@@ -84,11 +84,12 @@ export function getTypeOfTuple(
         // a zero-length tuple.
         const diag = new DiagnosticAddendum();
         diag.addMessage(LocAddendum.useTupleInstead());
-        evaluator.addDiagnostic(
+        const diagnostic = evaluator.addDiagnostic(
             DiagnosticRule.reportInvalidTypeForm,
             LocMessage.tupleInAnnotation() + diag.getString(),
             node
         );
+        diagnostic?.addAction({ action: convertTupleToType });
 
         return { type: UnknownType.create() };
     }

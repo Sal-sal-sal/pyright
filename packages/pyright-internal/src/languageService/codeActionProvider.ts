@@ -11,11 +11,12 @@ import { CancellationToken, CodeAction, CodeActionKind } from 'vscode-languagese
 import { Commands } from '../commands/commands';
 import { throwIfCancellationRequested } from '../common/cancellationUtils';
 import { createCommand } from '../common/commandUtils';
-import { CreateTypeStubFileAction } from '../common/diagnostic';
+import { convertTupleToType, CreateTypeStubFileAction } from '../common/diagnostic';
 import { Range } from '../common/textRange';
 import { Uri } from '../common/uri/uri';
 import { Localizer } from '../localization/localize';
 import { Workspace } from '../workspaceFactory';
+import { getTupleAnnotationCodeAction } from './tupleAnnotationCodeAction';
 
 export class CodeActionProvider {
     static mightSupport(kinds: CodeActionKind[] | undefined): boolean {
@@ -70,6 +71,18 @@ export class CodeActionProvider {
                 );
                 codeActions.push(createTypeStubAction);
             }
+        }
+
+        const tupleDiagnostics = diags.filter((d) => d.getActions()?.some((a) => a.action === convertTupleToType));
+        if (tupleDiagnostics.length > 0) {
+            workspace.service.run((program) => {
+                for (const diagnostic of tupleDiagnostics) {
+                    const action = getTupleAnnotationCodeAction(program, fileUri, diagnostic.range);
+                    if (action) {
+                        codeActions.push(action);
+                    }
+                }
+            }, token);
         }
 
         return codeActions;

@@ -5,6 +5,7 @@
         "workspace": "Workspace"
     },
     "CodeAction": {
+        "convertToTupleType": "Convert to tuple type",
         "createTypeStub": {
             "message": "Create Type Stub",
             "comment": "{Locked='Stub'}"

@@ -755,7 +755,11 @@ export interface TypeEvaluator {
     getAfterNodeReachability: (node: ParseNode) => Reachability;
 
     isAsymmetricAccessorAssignment: (node: ParseNode) => boolean;
-    suppressDiagnostics: (node: ParseNode, callback: () => void) => void;
+    suppressDiagnostics: <T>(
+        node: ParseNode,
+        callback: () => T,
+        diagCallback?: (suppressedDiags: string[]) => void
+    ) => T;
     isSpecialFormClass: (classType: ClassType, flags: AssignTypeFlags) => boolean;
 
     getDeclInfoForStringNode: (node: StringNode) => SymbolDeclInfo | undefined;

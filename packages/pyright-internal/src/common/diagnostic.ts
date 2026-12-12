@@ -59,6 +59,8 @@ export interface DiagnosticAction {
     action: string;
 }
 
+export const convertTupleToType = 'convertTupleToType';
+
 export interface DiagnosticWithinFile {
     uri: Uri;
     diagnostic: Diagnostic;

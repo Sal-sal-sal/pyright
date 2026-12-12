@@ -1686,6 +1686,7 @@ export namespace Localizer {
     }
 
     export namespace CodeAction {
+        export const convertToTupleType = () => getRawString('CodeAction.convertToTupleType');
         export const createTypeStub = () => getRawString('CodeAction.createTypeStub');
         export const createTypeStubFor = () =>
             new ParameterizedString<{ moduleName: string }>(getRawString('CodeAction.createTypeStubFor'));
